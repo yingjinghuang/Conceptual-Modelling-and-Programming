@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 10: External Libraries and Exceptions - CMP 2026S</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <img src="img/uni_logo.png" alt="University of Vienna" class="sidebar-logo">
+    <div class="course-id">290059 VU</div>
+    <h2>Conceptual Modelling and Programming</h2>
+    <div class="semester">2026S &middot; University of Vienna</div>
+  </div>
+  <nav>
+    <div class="nav-section">
+      <div class="nav-section-title">Overview</div>
+      <a href="index.html">Home</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">Lectures &amp; Labs</div>
+      <a href="week1.html">Week 1: Data Types &amp; Control</a>
+      <a href="week2.html">Week 2: Methods &amp; OO I</a>
+      <a href="week3.html">Week 3: Methods &amp; OO II</a>
+      <a href="week4.html">Week 4: Inheritance I</a>
+      <a href="week5.html">Week 5: Inheritance II</a>
+      <a href="week6.html">Week 6: Midterm Exam</a>
+      <a href="week7.html">Week 7: GUI &amp; Listeners</a>
+      <a href="week8.html">Week 8: GUI, File I/O &amp; MVC</a>
+      <a href="week9.html">Week 9: Ripley&rsquo;s K Example</a>
+      <a href="week10.html" class="active">Week 10: Libraries &amp; Exceptions</a>
+      <a href="week11.html">Week 11: Final Exam</a>
+    </div>
+  </nav>
+</aside>
+
+<div class="sidebar-backdrop" id="backdrop"></div>
+
+<div class="main">
+  <div class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">&#9776;</button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">&#9790;</button>
+  </div>
+
+  <div class="content">
+
+    <div class="hero">
+      <h1>Week 10: External Libraries and Exceptions</h1>
+      <p class="subtitle">JARs, Maven, OpenCSV, JXMapViewer2 and robust error handling &middot; 22.06.2026</p>
+    </div>
+
+    <h2>Materials</h2>
+    <p>
+      <a href="slides/Week10.pdf" style="font-weight:600;" target="_blank">Download Week 10 Slides (PDF) &rarr;</a><br>
+      <a href="code/week10/Week10.zip" style="font-weight:600;">Download the complete Week 10 Java project (ZIP) &rarr;</a>
+    </p>
+
+    <h2>Learning Goals</h2>
+    <p>This week shows how Java programs can use reliable code written by others. By the end, you should be able to:</p>
+    <ul>
+      <li>explain what a JAR file, classpath, dependency, and Maven coordinate are;</li>
+      <li>decide when a problem should be solved with your own code and when a library is appropriate;</li>
+      <li>read a real CSV file with OpenCSV instead of a fragile manual parser;</li>
+      <li>display geographic points on an OpenStreetMap background with JXMapViewer2;</li>
+      <li>separate library-specific code from the application model;</li>
+      <li>handle file, CSV, and number-format errors without crashing the whole application.</li>
+    </ul>
+
+    <h2>1. Why External Libraries Matter</h2>
+    <p>Good programmers do not build every technical detail from scratch. A library is reusable code with public classes and methods that your program can call. In this example, we borrow two difficult pieces:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Library</th>
+          <th>What it does for us</th>
+          <th>What our program still owns</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>OpenCSV</code></td>
+          <td>Reads CSV rows correctly, including quoted commas and escaped quotes.</td>
+          <td>Turns each valid row into a <code>POI</code> object and skips bad data.</td>
+        </tr>
+        <tr>
+          <td><code>JXMapViewer2</code></td>
+          <td>Loads map tiles, converts geographic coordinates to pixels, and handles pan/zoom interaction.</td>
+          <td>Chooses which POIs to show and how their markers should look.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="info-box">
+      <p><strong>Important distinction:</strong> OpenStreetMap is the map data source. JXMapViewer2 is the Java Swing component that displays map tiles from that source.</p>
+      <p>Do not confuse <strong>JXMapViewer2</strong> with <strong>JMapViewer</strong>. This week's project uses JXMapViewer2.</p>
+    </div>
+
+    <h2>2. Maven Instead of Manual JAR Management</h2>
+    <p>A JAR file is a Java archive containing compiled classes, resources, and metadata. Java can only use those classes if they are on the classpath. Manually downloading JARs works for small examples, but it becomes error-prone when one library depends on several others.</p>
+
+    <p>The Week 10 project uses Maven. The important dependencies are declared in <code>pom.xml</code>:</p>
+
+    <pre><code>&lt;dependency&gt;
+    &lt;groupId&gt;com.opencsv&lt;/groupId&gt;
+    &lt;artifactId&gt;opencsv&lt;/artifactId&gt;
+    &lt;version&gt;5.9&lt;/version&gt;
+&lt;/dependency&gt;
+
+&lt;dependency&gt;
+    &lt;groupId&gt;org.jxmapviewer&lt;/groupId&gt;
+    &lt;artifactId&gt;jxmapviewer2&lt;/artifactId&gt;
+    &lt;version&gt;2.8&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+
+    <p>Maven reads these coordinates, downloads the libraries, downloads their transitive dependencies, and builds the classpath. If an import stays red in IntelliJ, first check whether the project was imported as a Maven project and whether Maven has finished downloading dependencies.</p>
+
+    <h2>3. The POI Map Project</h2>
+
+    <pre><code>Week10/
+|-- pom.xml
+|-- data/
+|   `-- vienna_pois.csv
+|-- lib/
+|   `-- README.txt
+`-- src/at/ac/univie/gis/week10/poimap/
+    |-- model/
+    |   |-- POI.java
+    |   `-- PoiModel.java
+    |-- io/
+    |   `-- PoiCsvReader.java
+    |-- view/
+    |   `-- MapView.java
+    `-- controller/
+        `-- MapController.java</code></pre>
+
+    <p>The application follows the familiar MVC structure. The data flow is:</p>
+
+    <pre><code>data/vienna_pois.csv --OpenCSV--&gt; PoiModel --JXMapViewer2--&gt; map markers</code></pre>
+
+    <div class="info-box">
+      <p><strong>Run:</strong> open the Week 10 folder as a Maven project, then execute <code>mvn compile</code> and <code>mvn exec:java</code>.</p>
+      <p>The map opens in a Swing window. The first run needs an internet connection because OpenStreetMap tiles are downloaded when the map is displayed.</p>
+    </div>
+
+    <h2>4. Model: Keep Domain Data Plain</h2>
+    <p>The model stores the application's own concepts: points of interest, types, and coordinates. It deliberately does not import OpenCSV or JXMapViewer2. A <code>POI</code> contains plain values:</p>
+
+    <pre><code>public class POI {
+    private final String name;
+    private final String type;
+    private final double lat;
+    private final double lon;
+
+    public POI(String name, String type, double lat, double lon) {
+        this.name = name;
+        this.type = type;
+        this.lat = lat;
+        this.lon = lon;
+    }
+}</code></pre>
+
+    <p>This boundary matters. The same model could later be used by a console program, a web service, or a unit test. Only the view needs to know how JXMapViewer2 represents map positions.</p>
+
+    <h2>5. OpenCSV: Rows Become Objects</h2>
+    <p>CSV looks simple until real text appears in the file. The sample data includes names with commas and quotes:</p>
+
+    <pre><code>"Cafe Central, Herrengasse",cafe,48.2106,16.3656
+"Restaurant ""Zum Schwarzen Kameel""",restaurant,48.2103,16.3669
+Brunnenmarkt,market,not_a_number,16.3380</code></pre>
+
+    <p>A manual <code>line.split(",")</code> would break the first row because the comma is part of the name. OpenCSV handles the CSV grammar and returns a clean <code>String[]</code> for each row:</p>
+
+    <pre><code>try (CSVReader reader = new CSVReader(
+        new FileReader(path, StandardCharsets.UTF_8))) {
+
+    String[] row;
+    while ((row = reader.readNext()) != null) {
+        double lat = Double.parseDouble(row[LAT].trim());
+        double lon = Double.parseDouble(row[LON].trim());
+        model.add(new POI(row[NAME], row[TYPE], lat, lon));
+    }
+}</code></pre>
+
+    <h3>Exceptions in the Reader</h3>
+    <p>The reader uses different exception handling strategies for different problems:</p>
+    <ul>
+      <li><code>IOException</code>: the file cannot be opened or read. The program reports the problem and starts with an empty model.</li>
+      <li><code>CsvValidationException</code>: the CSV structure is malformed. The program reports the problem and stops reading.</li>
+      <li><code>NumberFormatException</code>: one row contains text where a coordinate was expected. The row is skipped, but the rest of the file still loads.</li>
+    </ul>
+
+    <p>The <code>try-with-resources</code> statement closes the file reader automatically, even if an exception occurs.</p>
+
+    <h2>6. JXMapViewer2: POIs Become Map Markers</h2>
+    <p>The view converts model data into the library objects needed by JXMapViewer2. Each POI becomes a <code>GeoPosition</code>, then a waypoint, then a marker painted on top of the map tiles.</p>
+
+    <pre><code>private PoiWaypoint(POI poi) {
+    super(new GeoPosition(poi.getLat(), poi.getLon()));
+    this.poi = poi;
+}</code></pre>
+
+    <p>The map component also receives standard interaction listeners from the library:</p>
+
+    <pre><code>MouseInputListener pan = new PanMouseInputListener(this);
+addMouseListener(pan);
+addMouseMotionListener(pan);
+addMouseWheelListener(new ZoomMouseWheelListenerCenter(this));</code></pre>
+
+    <p>The controller adds one application-specific interaction: a combo box filters markers by POI type. The map is still the main view; the control line only changes which model objects are currently displayed.</p>
+
+    <div class="info-box">
+      <p>There is no separate Week 10 assignment. The mandatory SIR cellular automaton assignment from Week 8 has been extended to <strong>31.07.2026 at 23:00 Vienna Time</strong>.</p>
+    </div>
+
+    <div class="footer">
+      <p>Conceptual Modelling and Programming &middot; University of Vienna &middot; 2026S</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

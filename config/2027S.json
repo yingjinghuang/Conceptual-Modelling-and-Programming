@@ -1,0 +1,128 @@
+{
+  "semester": "2027S",
+  "label": "Summer Semester 2027",
+  "status": "In preparation",
+  "description": "This course introduces conceptual modelling and object-oriented programming through Java, using geographic information and GIScience as a unifying theme. Students explore how real-world geographic concepts can be represented as computational abstractions and developed into working programs.",
+  "question": "How can we turn geographic concepts into computational models and working Java programs?",
+  "scheduleNote": "The teaching sequence below is provisional and based on the 2026S edition. Dates, topics and assessments will be confirmed before or during the semester.",
+  "format": "To be announced",
+  "meeting": "To be announced",
+  "location": "To be announced",
+  "environment": "Java",
+  "assessment": "To be announced",
+  "moodleCourseUrl": null,
+  "instructor": {
+    "name": "Yingjing Huang",
+    "department": "Department of Geography and Regional Research",
+    "email": "yingjing.huang@univie.ac.at",
+    "url": "https://yingjinghuang.github.io/"
+  },
+  "outcomes": [
+    "Represent geographic concepts using variables, methods, classes and objects.",
+    "Develop and reason about object-oriented Java programs.",
+    "Apply inheritance, polymorphism and modular design to modelling problems.",
+    "Connect application logic, data and interfaces in geographic examples.",
+    "Read, run, debug and improve Java code."
+  ],
+  "weeks": [
+    {
+      "number": 1,
+      "title": "Introduction, Data Types, Operators and Control Statements",
+      "shortTitle": "Java Basics",
+      "summary": "Represent values and express simple computational steps in Java.",
+      "date": "TBD",
+      "kind": "lecture",
+      "resources": []
+    },
+    {
+      "number": 2,
+      "title": "Methods and Object Orientation I",
+      "shortTitle": "Methods & OO I",
+      "summary": "Move from individual statements to reusable methods and objects.",
+      "date": "TBD",
+      "kind": "lecture",
+      "resources": []
+    },
+    {
+      "number": 3,
+      "title": "Methods and Object Orientation II",
+      "shortTitle": "Methods & OO II",
+      "summary": "Develop object-oriented models for geographic concepts.",
+      "date": "TBD",
+      "kind": "lecture",
+      "resources": []
+    },
+    {
+      "number": 4,
+      "title": "Inheritance and Polymorphism I",
+      "shortTitle": "Inheritance I",
+      "summary": "Explore relationships between classes and shared behavior.",
+      "date": "TBD",
+      "kind": "lecture",
+      "resources": []
+    },
+    {
+      "number": 5,
+      "title": "Inheritance and Polymorphism II",
+      "shortTitle": "Inheritance II",
+      "summary": "Extend and reuse behavior through object-oriented design.",
+      "date": "TBD",
+      "kind": "lecture",
+      "resources": []
+    },
+    {
+      "number": 6,
+      "title": "Midterm Assessment",
+      "shortTitle": "Midterm",
+      "summary": "Assessment format and coverage will be announced.",
+      "date": "TBD",
+      "kind": "assessment",
+      "resources": []
+    },
+    {
+      "number": 7,
+      "title": "GUI and Action Listeners",
+      "shortTitle": "GUI & Listeners",
+      "summary": "Explore user interaction and event-driven programming.",
+      "date": "TBD",
+      "kind": "lecture",
+      "resources": []
+    },
+    {
+      "number": 8,
+      "title": "GUI, File I/O and MVC",
+      "shortTitle": "File I/O & MVC",
+      "summary": "Connect data, application logic and user interfaces.",
+      "date": "TBD",
+      "kind": "lecture",
+      "resources": []
+    },
+    {
+      "number": 9,
+      "title": "Ripley’s K: A Worked Example",
+      "shortTitle": "Ripley’s K",
+      "summary": "Explore a geographic application as a programming example.",
+      "date": "TBD",
+      "kind": "lecture",
+      "resources": []
+    },
+    {
+      "number": 10,
+      "title": "External Libraries and Exceptions",
+      "shortTitle": "Libraries & Exceptions",
+      "summary": "Use external libraries and handle errors in Java applications.",
+      "date": "TBD",
+      "kind": "lecture",
+      "resources": []
+    },
+    {
+      "number": 11,
+      "title": "Final Assessment",
+      "shortTitle": "Final",
+      "summary": "Assessment format and coverage will be announced.",
+      "date": "TBD",
+      "kind": "assessment",
+      "resources": []
+    }
+  ]
+}

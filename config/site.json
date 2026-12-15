@@ -1,0 +1,16 @@
+{
+  "course": "Conceptual Modelling and Programming",
+  "shortName": "Conceptual Modelling and Programming",
+  "institution": "University of Vienna",
+  "currentSemester": "2027S",
+  "archivedSemesters": [
+    {
+      "semester": "2026S",
+      "label": "Summer Semester 2026",
+      "description": "Original course website, weekly materials, assignments and code.",
+      "path": "2026S/"
+    }
+  ],
+  "legacySemester": "2026S",
+  "moodle": "https://moodle.univie.ac.at/"
+}
